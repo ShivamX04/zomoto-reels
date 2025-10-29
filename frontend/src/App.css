@@ -1,0 +1,42 @@
+@import './styles/theme.css';
+
+/* Global responsive design */
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100vh;
+  width: 100vw;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--color-bg) !important;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--color-bg) !important;
+}
+
+/* Mobile-first responsive breakpoints */
+@media (max-width: 768px) {
+  body {
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 769px) {
+  body {
+    font-size: 16px;
+  }
+}
+
+/* Ensure proper scaling on mobile devices */
+@media screen and (max-width: 480px) {
+  html {
+    font-size: 14px;
+  }
+}

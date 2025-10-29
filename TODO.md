@@ -1,0 +1,3 @@
+- [x] Fix foodId extraction in getSavedFoods to correctly handle test keys
+- [x] Test remove saved food functionality to ensure no 500 error
+- [x] Make user registration form smaller so registration button doesn't go off screen

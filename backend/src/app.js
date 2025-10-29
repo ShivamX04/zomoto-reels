@@ -1,0 +1,29 @@
+const express = require('express');
+const cookieParser = require('cookie-parser');
+const authRoutes = require('./routes/auth.routes');
+const FoodRoutes = require('./routes/food.routes');
+const foodPartnerRoutes = require('./routes/food-partner.routes');
+const cors = require('cors');
+const path = require('path');
+
+const app = express();
+app.use(cookieParser());
+app.use(express.json());
+app.use(cors({
+    origin: "http://localhost:5173",
+    credentials: true,
+}))
+
+// Serve uploaded files statically
+app.use('/uploads', express.static(path.join(__dirname, '../uploads')));
+
+app.get('/', (req, res) => {
+    res.send('Hello World');
+})
+
+app.use("/api/auth", authRoutes);
+app.use('/api/food', FoodRoutes);
+app.use('/api/food-partners', foodPartnerRoutes);
+app.use('/api/food-partner', foodPartnerRoutes);
+
+module.exports = app;
